@@ -4,7 +4,7 @@ on:
   pull_request:
   merge_group:
   schedule:
-    - cron: '10 2 * * *' # At 02:10 UTC every day (a bit after rustup-components-history).
+    - cron: "10 2 * * *" # At 02:10 UTC every day (a bit after rustup-components-history).
   workflow_dispatch:
     inputs:
       trigger_schedule_events:
@@ -132,11 +132,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # If the `rust-version` file already has the right month, stop here
-          if grep -q "nightly-$(date -u +%Y-%m)" rust-version; then
-            echo "`rust-version` is already reasonably up-to-date, so there will be no PR."
-            exit 0
-          fi
           # Create commit
           DATE=$(date -u +%Y-%m-%d)
           echo "nightly-$DATE" > rust-version
